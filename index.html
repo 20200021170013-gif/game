@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Easy Paid Game</title>
+<style>
+body{
+  background:#111;
+  color:white;
+  text-align:center;
+  font-family:Arial
+}
+#game{
+  display:none;
+  margin-top:40px
+}
+#coin{
+  width:120px;
+  height:120px;
+  background:gold;
+  border-radius:50%;
+  margin:40px auto;
+  line-height:120px;
+  font-size:30px;
+  cursor:pointer;
+  user-select:none
+}
+button{
+  padding:12px 20px;
+  margin:10px;
+  font-size:16px;
+  cursor:pointer
+}
+</style>
+</head>
+<body>
+
+<h1>🪙 Easy Coin Clicker</h1>
+
+<div id="menu">
+  <button onclick="owner()">Owner (Free)</button>
+  <button onclick="pay()">Pay $2 to Play</button>
+</div>
+
+<div id="game">
+  <h2>Score: <span id="score">0</span>/100</h2>
+  <div id="coin">🪙</div>
+</div>
+
+<script>
+/* 🔗 PUT YOUR STRIPE PAYMENT LINK HERE */
+const STRIPE_LINK = "PASTE_YOUR_STRIPE_PAYMENT_LINK_HERE";
+
+/* 🔐 OWNER SECRET CODE */
+const OWNER_CODE = "OWNER123";
+
+let score = 0;
+
+/* ACCESS */
+function owner(){
+  const code = prompt("Enter owner code:");
+  if(code === OWNER_CODE){
+    localStorage.setItem("paid","true");
+    startGame();
+  } else {
+    alert("❌ Wrong code");
+  }
+}
+
+function pay(){
+  window.open(STRIPE_LINK, "_blank");
+  alert("After payment completes, click OK to start playing.");
+  localStorage.setItem("paid","true");
+  startGame();
+}
+
+function startGame(){
+  if(localStorage.getItem("paid") !== "true") return;
+  document.getElementById("menu").style.display="none";
+  document.getElementById("game").style.display="block";
+}
+
+/* GAME LOGIC */
+document.getElementById("coin").onclick = () => {
+  score++;
+  document.getElementById("score").innerText = score;
+
+  if(score >= 100){
+    alert("🎉 YOU WIN! Thanks for playing!");
+    score = 0;
+    document.getElementById("score").innerText = score;
+  }
+};
+</script>
+
+</body>
+</html>
